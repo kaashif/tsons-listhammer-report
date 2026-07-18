@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thousand Sons Top Lists - Listhammer Report</title>
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --panel: #ffffff;
+      --ink: #181716;
+      --muted: #67615a;
+      --line: #d9d2c7;
+      --blue: #0d6a8f;
+      --red: #a5362c;
+      --gold: #b6892f;
+      --green: #27685c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    header {
+      padding: 32px clamp(18px, 5vw, 64px) 24px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #fff 0%, #efe8db 100%);
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1; letter-spacing: 0; }
+    h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .lede { max-width: 920px; color: var(--muted); font-size: 1.05rem; margin: 0; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .toolbar a, .actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .92rem;
+    }
+    main { padding: 24px clamp(18px, 5vw, 64px) 48px; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .panel, .list-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 10px 8px; }
+    th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    td span { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+    .stats { display: grid; gap: 12px; }
+    .stat-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    .stat-list li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: baseline; }
+    .stat-list strong { color: var(--red); font-size: 1.1rem; }
+    .unit-index { margin-top: 18px; }
+    .unit-index ul, .unit-chips { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .unit-index li a, .unit-chips li a {
+      display: inline-flex;
+      padding: 5px 8px;
+      border: 1px solid #c8ddd9;
+      background: #eef7f5;
+      border-radius: 999px;
+      color: var(--green);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    .lists { display: grid; gap: 18px; margin-top: 18px; }
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .list-head p { margin: 0; color: var(--muted); }
+    .eyebrow { color: var(--red) !important; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+    .actions { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; gap: 8px; min-width: 170px; }
+    pre {
+      margin: 14px 0 0;
+      padding: 14px;
+      max-height: 620px;
+      overflow: auto;
+      background: #171717;
+      color: #f4efe6;
+      border-radius: 6px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: .86rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre a { color: #76d7ff; font-weight: 700; }
+    footer { padding: 16px clamp(18px, 5vw, 64px) 32px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .list-head { display: block; }
+      .actions { justify-content: flex-start; margin-top: 12px; }
+      table { font-size: .86rem; }
+      th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Thousand Sons Top Lists</h1>
+    <p class="lede">Current Listhammer snapshot of recent undefeated and X-1 Thousand Sons lists, expanded with full roster text and unit links. Generated from Listhammer on July 18, 2026.</p>
+    <nav class="toolbar" aria-label="External rules and sources">
+      <a href="https://listhammer.info/?faction=Thousand+Sons" target="_blank" rel="noopener">Listhammer Thousand Sons</a>
+      <a href="https://assets.warhammer-community.com/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf" target="_blank" rel="noopener">Warhammer 40K 11th Ed Core Rules</a>
+      <a href="https://assets.warhammer-community.com/eng_10-06_warhammer40000_faction_pack_thousand_sons-qxnr1lbasx-i6ee7zitrl.pdf" target="_blank" rel="noopener">Thousand Sons Faction Pack</a>
+      <a href="https://wahapedia.ru/wh40k11ed/the-rules/core-rules/" target="_blank" rel="noopener">Wahapedia Core Rules</a>
+      <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/" target="_blank" rel="noopener">Wahapedia Thousand Sons</a>
+    </nav>
+  </header>
+  <main>
+    <div class="grid">
+      <section class="panel">
+        <h2>Top List Index</h2>
+        <table>
+          <thead><tr><th>Player</th><th>Result</th><th>Event</th><th>Detachments</th><th>Disposition</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="#list-776f5e2f6bd8a9f27d">Sam Nash</a></td>
+              <td>7-0</td>
+              <td><a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">THE BIRMINGHAM 40K SUPER MAJOR</a><span>196 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Priority Assets</td>
+            </tr>
+            <tr>
+              <td><a href="#list-a81eb5413e44b62560">Edoardo Pierini</a></td>
+              <td>6-0</td>
+              <td><a href="https://www.bestcoastpairings.com/event/4kRPqzVzONBr" target="_blank" rel="noopener">Warmaster Bucharest 2026</a><span>48 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Take and Hold</td>
+            </tr>
+            <tr>
+              <td><a href="#list-4e2971032fb19df6e1">Dan Meloro</a></td>
+              <td>5-0</td>
+              <td><a href="https://www.bestcoastpairings.com/event/tYW7zU1cSaDe" target="_blank" rel="noopener">GDG Summer Ruin II Warhammer 40K GT (11th Edition) </a><span>30 players</span></td>
+              <td>Hexwarp Thrallband | Sekhetar Cohort</td>
+              <td>Take and Hold</td>
+            </tr>
+            <tr>
+              <td><a href="#list-c81088a6b7199b2b05">Struan Robertson</a></td>
+              <td>5-0</td>
+              <td><a href="https://www.bestcoastpairings.com/event/FBl0BjGfGLWo" target="_blank" rel="noopener">WH40K SWC: Qualifier 4 - June</a><span>30 players</span></td>
+              <td>Sekhetar Cohort | Warpforged Cabal</td>
+              <td>Priority Assets</td>
+            </tr>
+            <tr>
+              <td><a href="#list-a413cd878a2e492dbb">Nicholas Kudriavetz</a></td>
+              <td>5-1</td>
+              <td><a href="https://www.bestcoastpairings.com/event/cQeE9HojowNo" target="_blank" rel="noopener">The Circuit Breaker - A 40k GT</a><span>50 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Take and Hold</td>
+            </tr>
+            <tr>
+              <td><a href="#list-1b59927ad34ab2f955">Costin &quot;Icarax&quot; Caracoti</a></td>
+              <td>5-1</td>
+              <td><a href="https://www.bestcoastpairings.com/event/4kRPqzVzONBr" target="_blank" rel="noopener">Warmaster Bucharest 2026</a><span>48 players</span></td>
+              <td>Ritual of Regeneration | Hexwarp Thrallband</td>
+              <td>Take and Hold</td>
+            </tr>
+            <tr>
+              <td><a href="#list-b6a1ae8b2688e4f47c">Vik Vijay</a></td>
+              <td>4-0</td>
+              <td><a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">THE BIRMINGHAM 40K SUPER MAJOR</a><span>196 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Priority Assets</td>
+            </tr>
+            <tr>
+              <td><a href="#list-d65bcc7f35a3c9534f">Jonny Talbot</a></td>
+              <td>4-1</td>
+              <td><a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">THE BIRMINGHAM 40K SUPER MAJOR</a><span>196 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Unlisted</td>
+            </tr>
+            <tr>
+              <td><a href="#list-458607c8b3608bad46">Jan Jestribek</a></td>
+              <td>4-1</td>
+              <td><a href="https://www.bestcoastpairings.com/event/UDgeRCerrCfa" target="_blank" rel="noopener">Tolaris GT 2026</a><span>78 players</span></td>
+              <td>Sekhetar Cohort | Hexwarp Thrallband</td>
+              <td>Priority Assets</td>
+            </tr>
+            <tr>
+              <td><a href="#list-707313c6fe5d423665">Jordan McGregor</a></td>
+              <td>4-1</td>
+              <td><a href="https://www.bestcoastpairings.com/event/Dzr9hSapQnJN" target="_blank" rel="noopener">Shark Tank Winter 2026</a><span>64 players</span></td>
+              <td>Sekhetar Cohort | Warpforged Cabal</td>
+              <td>Priority Assets</td>
+            </tr></tbody>
+        </table>
+      </section>
+      <aside class="stats">
+        <section class="panel">
+          <h2>Detachments In Current Thousand Sons Results</h2>
+          <ul class="stat-list"><li><strong>11</strong><span>Sekhetar Cohort | Hexwarp Thrallband</span></li><li><strong>5</strong><span>Sekhetar Cohort | Warpforged Cabal</span></li><li><strong>4</strong><span>Ritual of Regeneration | Hexwarp Thrallband</span></li><li><strong>2</strong><span>Hexwarp Thrallband | Sekhetar Cohort</span></li><li><strong>1</strong><span>Ritual of Regeneration | Warpforged Cabal</span></li></ul>
+        </section>
+        <section class="panel">
+          <h2>Dispositions</h2>
+          <ul class="stat-list"><li><strong>11</strong><span>Take and Hold</span></li><li><strong>8</strong><span>Priority Assets</span></li><li><strong>2</strong><span>Unlisted</span></li><li><strong>1</strong><span>Disruption</span></li><li><strong>1</strong><span>Purge the Foe</span></li></ul>
+        </section>
+      </aside>
+    </div>
+    <section class="panel unit-index">
+      <h2>Linked Unit Index</h2>
+      <ul><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Rhino" target="_blank" rel="noopener">Chaos Rhino</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a></li></ul>
+    </section>
+    <div class="lists">
+            <section class="list-card" id="list-776f5e2f6bd8a9f27d">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">7-0 / THE BIRMINGHAM 40K SUPER MAJOR</p>
+                  <h2>Sam Nash</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Priority Assets</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/776f5e2f6bd8a9f27d" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a></li></ul>
+              <pre>Magic terms + mag (Copy) (1,995 Points)
+
+Thousand Sons
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Dispositions: Priority Assets, Take and Hold
+Strike Force (2,000 Points)
+
+ATTACHED UNITS
+
+Attached unit 1
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 Points)
+• Attached as: Leader (Character)
+• Warlord
+• 1x Force weapon
+• 1x Gaze of Hate
+• 1x Inferno combi-bolter
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 Points)
+• Attached as: Bodyguard ()
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno combi-bolter
+◦ 1x Malefic Curse
+• 9x Scarab Occult Terminator
+◦ 2x Hellfyre missile rack
+◦ 7x Inferno combi-bolter
+◦ 9x Prosperine khopesh
+◦ 2x Soulreaper cannon
+
+Attached unit 2
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (110 Points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• 1x Pandaemonic Delusion
+• 1x Prosperine khopesh
+• Enhancements: Empyric Onslaught
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 Points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Malefic Curse
+◦ 1x Warpflame pistol
+• 4x Rubric Marine
+◦ 4x Close combat weapon
+◦ 1x Icon of Flame
+◦ 1x Soulreaper cannon
+◦ 3x Warpflamer
+
+Attached unit 3
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (85 Points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• 1x Pandaemonic Delusion
+• 1x Prosperine khopesh
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 Points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Malefic Curse
+◦ 1x Warpflame pistol
+• 4x Rubric Marine
+◦ 4x Close combat weapon
+◦ 1x Icon of Flame
+◦ 1x Soulreaper cannon
+◦ 3x Warpflamer
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (170 Points)
+• 1x Dark Blessing
+• 1x Hellforged weapons
+• 1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a> (60 Points)
+• 1x Baleful Devolution
+• 1x Force stave
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a> (60 Points)
+• 1x Baleful Devolution
+• 1x Force stave
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (310 Points)
+• 2x Excruciator cannon
+• 1x Hades battle cannon
+• 1x Heavy reaper autocannon
+• 1x Heavy reaper autocannon
+• 1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (80 Points)
+• 2x Sekhetar Robot
+◦ 2x Close combat weapon
+◦ 2x Heavy warpflamer
+◦ 2x Hellfyre missile rack
+◦ 2x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+Exported with App Version: v2.0.5 (2), Data Version: v886</pre>
+            </section>
+            <section class="list-card" id="list-a81eb5413e44b62560">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">6-0 / Warmaster Bucharest 2026</p>
+                  <h2>Edoardo Pierini</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Take and Hold</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/a81eb5413e44b62560" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/4kRPqzVzONBr" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a></li></ul>
+              <pre>TS Magnussy (2000 points)
+
+Thousand Sons
+Strike Force (2000 points)
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Dispositions: Take and Hold
+
+Attached Units
+Attached Unit 1
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (110 points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+1x Inferno bolt pistol
+1x Pandaemonic Delusion
+1x Prosperine khopesh
+• Enhancement: Empyric Onslaught
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• 1x Force weapon
+1x Malefic Curse
+1x Warpflame pistol
+• 4x Rubric Marine
+• 4x Close combat weapon
+1x Icon of Flame
+1x Soulreaper cannon
+3x Warpflamer
+
+Attached Unit 2
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (85 points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+1x Inferno bolt pistol
+1x Pandaemonic Delusion
+1x Prosperine khopesh
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• 1x Force weapon
+1x Malefic Curse
+1x Warpflame pistol
+• 4x Rubric Marine
+• 4x Close combat weapon
+1x Icon of Flame
+1x Soulreaper cannon
+3x Warpflamer
+
+Attached Unit 3
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+1x Gaze of Hate
+1x Inferno combi-bolter
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 points)
+• Attached as: Bodyguard
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• 1x Force weapon
+1x Inferno combi-bolter
+1x Malefic Curse
+• 9x Scarab Occult Terminator
+• 2x Hellfyre missile rack
+7x Inferno combi-bolter
+9x Prosperine khopesh
+2x Soulreaper cannon
+
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a> (455 points)
+• Warlord
+• 1x Blade of Magnus
+1x Gaze of Magnus
+1x Tzeentch’s Firestorm
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a> (60 points)
+• 1x Baleful Devolution
+1x Force stave
+
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Power claw
+4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Power claw
+4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 points)
+• 1x Aviarch
+• 1x Divining spear
+• 2x Enlightened
+• 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 points)
+• 1x Aviarch
+• 1x Divining spear
+• 2x Enlightened
+• 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (55 points)
+• 1x Aviarch
+• 1x Close combat weapon
+1x Fatecaster greatbow
+• 2x Enlightened
+• 2x Close combat weapon
+2x Fatecaster greatbow
+
+Exported with App Version: v2.0.5 (128), Data Version: v886</pre>
+            </section>
+            <section class="list-card" id="list-4e2971032fb19df6e1">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">5-0 / GDG Summer Ruin II Warhammer 40K GT (11th Edition) </p>
+                  <h2>Dan Meloro</h2>
+                  <p>Hexwarp Thrallband | Sekhetar Cohort · Take and Hold</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/4e2971032fb19df6e1" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/tYW7zU1cSaDe" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li></ul>
+              <pre>The 40k app crashes every time I click export list.
+
+Hexwarp thrallband and sekhetar cohort (Shadow Wizard Robot Gang)
+
+-Magnus the Red
+-Sorcerer + Empyric Onslaught
+-Winged Demon Prince
+-Sorcerer in Terminator Armor
+-Tzaangor Shaman
+
+-1x5 Rubrics (standard load out, led by sorc)
+
+-1x10 <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (bolters + SRC and missile racks)
+-2x4 <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (Melta)
+-1x4 <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (Claws)
+-2x3 <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a>
+-1x3 <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></pre>
+            </section>
+            <section class="list-card" id="list-c81088a6b7199b2b05">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">5-0 / WH40K SWC: Qualifier 4 - June</p>
+                  <h2>Struan Robertson</h2>
+                  <p>Sekhetar Cohort | Warpforged Cabal · Priority Assets</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/c81088a6b7199b2b05" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/FBl0BjGfGLWo" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a></li></ul>
+              <pre>++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Player Name: Struan ‘The Architect’ Robertson
+Team Name: Mind Goblins
+Factions Used: Thousand Sons
+Army Points: 2000
+Army Enhancements: n/a
+Detachments: Warpforged Cabal, Sekhetar Cohort
+Detachment Rules: Warpfire Infusion, Ensorcelled Animus
+Force Disposition: Priority Assets
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Let&#x27;s Get in that Robot Club https://www.youtube.com/watch?v=MGJZfmYMltM (2000 points)
+
+Thousand Sons
+Strike Force (2000 points)
+Sekhetar Cohort and Warpforged Cabal (3 Detachment Points)
+Force Dispositions: Disruption, Priority Assets
+
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a> (100 points)
+• Warlord
+• 1x Black Staff of <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a>
+1x Inferno bolt pistol
+1x Transmogrifying Blast
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (170 points)
+• 1x Dark Blessing
+1x Hellforged weapons
+1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (180 points)
+• 1x Dark Blessing
+1x Hellforged weapons
+1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a> (60 points)
+• 1x Baleful Devolution
+1x Force stave
+
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a> (65 points)
+• 2x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a>
+• 2x Hideous mutations
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a> (65 points)
+• 2x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a>
+• 2x Hideous mutations
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (310 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (340 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> (135 points)
+• 1x Ectoplasma cannon
+1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> claws
+2x Hades autocannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> (135 points)
+• 1x Ectoplasma cannon
+1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> claws
+2x Hades autocannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> (120 points)
+• 2x Magma cutter
+1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> fists
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Power claw
+4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (80 points)
+• 2x Sekhetar Robot
+• 2x Close combat weapon
+2x Heavy warpflamer
+2x Hellfyre missile rack
+2x Power claw
+2x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (80 points)
+• 2x Sekhetar Robot
+• 2x Close combat weapon
+2x Heavy warpflamer
+2x Hellfyre missile rack
+2x Power claw
+2x Warpflame projector
+
+Exported with App Version: v2.0.2 (125), Data Version: v879</pre>
+            </section>
+            <section class="list-card" id="list-a413cd878a2e492dbb">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">5-1 / The Circuit Breaker - A 40k GT</p>
+                  <h2>Nicholas Kudriavetz</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Take and Hold</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/a413cd878a2e492dbb" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/cQeE9HojowNo" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li></ul>
+              <pre>Circuit Breaker Robot Special (1,995 Points)
+
+Thousand Sons
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Dispositions: Priority Assets, Take and Hold
+Strike Force (2,000 Points)
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (120 Points)
+• Warlord
+• 1x Arcane Fire
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• Enhancements: Walking Rampart
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (85 Points)
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• 1x Pandaemonic Delusion
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 Points)
+• 1x Force weapon
+• 1x Gaze of Hate
+• 1x Inferno combi-bolter
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 Points)
+• 1x Force weapon
+• 1x Gaze of Hate
+• 1x Inferno combi-bolter
+
+BATTLELINE
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 Points)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno bolt pistol
+◦ 1x Malefic Curse
+• 4x Rubric Marine
+◦ 4x Close combat weapon
+◦ 1x Icon of Flame
+◦ 1x Soulreaper cannon
+◦ 3x Warpflamer
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> (135 Points)
+• 2x Ectoplasma cannon
+• 1x Ectoplasma cannon
+• 1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 Points)
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno combi-bolter
+◦ 1x Malefic Curse
+• 9x Scarab Occult Terminator
+◦ 2x Hellfyre missile rack
+◦ 7x Inferno combi-bolter
+◦ 9x Prosperine khopesh
+◦ 2x Soulreaper cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 Points)
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno combi-bolter
+◦ 1x Malefic Curse
+• 9x Scarab Occult Terminator
+◦ 2x Hellfyre missile rack
+◦ 7x Inferno combi-bolter
+◦ 9x Prosperine khopesh
+◦ 2x Soulreaper cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Power claw
+◦ 4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (55 Points)
+• 1x Aviarch
+◦ 1x Close combat weapon
+◦ 1x Fatecaster greatbow
+• 2x Enlightened
+◦ 2x Close combat weapon
+◦ 2x Fatecaster greatbow
+
+Exported with App Version: v2.0.3 (1), Data Version: v879</pre>
+            </section>
+            <section class="list-card" id="list-1b59927ad34ab2f955">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">5-1 / Warmaster Bucharest 2026</p>
+                  <h2>Costin &quot;Icarax&quot; Caracoti</h2>
+                  <p>Ritual of Regeneration | Hexwarp Thrallband · Take and Hold</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/1b59927ad34ab2f955" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/4kRPqzVzONBr" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li></ul>
+              <pre>Core rules are my toilet paper
+
+
+Factions Used: Thousand Sons
+Army Points: 2000
+
+Army Enhancements (list on which model): Empyric Onslaught (on <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a>), Arcane Might (on <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>)
+
+Disposition: Take and Hold
+
+Detachment(s): Hexwarp Thrallband, Ritual of Regeneration
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ATTACHED UNITS:
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> + <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (200 pts)
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (90 pts)
+• Arcane Fire
+• Force weapon
+• Inferno bolt pistol
+• Prosperine khopesh
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (110 pts)
+• Aviarch
+• Close combat weapon
+• Fatecaster greatbow
+• 5x Enlightened
+• 5x Close combat weapon
+• 5x Fatecaster greatbow
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> + <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (490 pts)
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (120 pts)
+• Force weapon
+• Gaze of Hate
+• Inferno combi-weapon
+• Enhancement: Empyric Onslaught
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 pts)
+• 2x Hellfyre missile rack
+• Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• Force weapon
+• Malefic Curse
+• Inferno combi-bolter
+• 7x Scarab Occult Terminator
+• 7x Inferno combi-bolter
+• 7x Prosperine khopesh
+• 2x Scarab Occult Terminator w/ soulreaper cannon
+• 2x Prosperine khopesh
+• 2x Soulreaper cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> + <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (205 pts)
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (105 pts)
+• Force weapon
+• Inferno bolt pistol
+• Pandaemonic Delusion
+• Prosperine khopesh
+• Enhancement: Arcane Might
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 pts)
+• Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• Force weapon
+• Malefic Curse
+• Warpflame pistol
+• Icon of Flame
+• Rubric Marine w/ soulreaper cannon
+• Close combat weapon
+• Soulreaper cannon
+• 3x Rubric Marine w/ warpflamer
+• 3x Close combat weapon
+• 3x Warpflamer
+
+
+CHARACTERS:
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a> (455 pts)
+• Blade of Magnus
+• Gaze of Magnus
+• Tzeentch&#x27;s Firestorm
+• Warlord
+
+
+OTHER DATASHEETS:
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (310 pts)
+• Ectoplasma destructor
+• Heavy reaper autocannon
+• Heavy reaper autocannon
+• Shearing claws
+• Two excruciator cannons
+• 2x Excruciator cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> (135 pts)
+• 2 ectoplasma cannons
+• 2x Ectoplasma cannon
+• Ectoplasma cannon and claws
+• Ectoplasma cannon
+• <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Forgefiend" target="_blank" rel="noopener">Forgefiend</a> claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (80 pts)
+• 2x Sekhetar Robot w/ warpflame projector and claw
+• 2x Close combat weapon
+• 2x Heavy warpflamer
+• 2x Hellfyre missile rack
+• 2x Power claw
+• 2x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (80 pts)
+• 2x Sekhetar Robot w/ warpflame projector and claw
+• 2x Close combat weapon
+• 2x Heavy warpflamer
+• 2x Hellfyre missile rack
+• 2x Power claw
+• 2x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 pts)
+• Aviarch
+• Divining spear
+• 2x Divining spear Enlightened
+• 2x Divining spear</pre>
+            </section>
+            <section class="list-card" id="list-b6a1ae8b2688e4f47c">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">4-0 / THE BIRMINGHAM 40K SUPER MAJOR</p>
+                  <h2>Vik Vijay</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Priority Assets</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/b6a1ae8b2688e4f47c" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Rhino" target="_blank" rel="noopener">Chaos Rhino</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li></ul>
+              <pre>Vik Vijay | Ignite | Fireside 40K
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (Copy) (2,000 Points)
+
+Thousand Sons
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Disposition: Priority Assets
+Strike Force (2,000 Points)
+
+ATTACHED UNITS
+
+Attached unit 1
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (110 Points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• 1x Pandaemonic Delusion
+• 1x Prosperine khopesh
+• Enhancements: Empyric Onslaught
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 Points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Malefic Curse
+◦ 1x Warpflame pistol
+• 4x Rubric Marine
+◦ 4x Close combat weapon
+◦ 1x Icon of Flame
+◦ 1x Soulreaper cannon
+◦ 3x Warpflamer
+
+Attached unit 2
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 Points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+• 1x Gaze of Hate
+• 1x Inferno combi-bolter
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 Points)
+• Attached as: Bodyguard ()
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno combi-bolter
+◦ 1x Malefic Curse
+• 9x Scarab Occult Terminator
+◦ 2x Hellfyre missile rack
+◦ 7x Inferno combi-bolter
+◦ 9x Prosperine khopesh
+◦ 2x Soulreaper cannon
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a> (100 Points)
+• 1x Black Staff of <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Ahriman" target="_blank" rel="noopener">Ahriman</a>
+• 1x Inferno bolt pistol
+• 1x Transmogrifying Blast
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (110 Points)
+• 1x Arcane Fire
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• 1x Prosperine Khopesh
+• Enhancements: Occulus Infernum
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a> (455 Points)
+• Warlord
+• 1x Blade of Magnus
+• 1x Gaze of Magnus
+• 1x Tzeentch’s Firestorm
+
+DEDICATED TRANSPORTS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Rhino" target="_blank" rel="noopener">Chaos Rhino</a> (90 Points)
+• 1x Armoured tracks
+• 1x Havoc launcher
+• 1x Inferno combi-bolter
+• 1x Inferno combi-bolter
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Power claw
+◦ 4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Power claw
+◦ 4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 Points)
+• 1x Aviarch
+◦ 1x Divining spear
+• 2x Enlightened
+◦ 2x Divining spear
+
+Exported with App Version: v2.0.5 (2), Data Version: v886</pre>
+            </section>
+            <section class="list-card" id="list-d65bcc7f35a3c9534f">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">4-1 / THE BIRMINGHAM 40K SUPER MAJOR</p>
+                  <h2>Jonny Talbot</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Unlisted</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/d65bcc7f35a3c9534f" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/nxoGV1PSrzij" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a></li></ul>
+              <pre>Tsons (1,985 Points)
+
+Thousand Sons
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Dispositions: Priority Assets, Take and Hold
+Strike Force (2,000 Points)
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (90 Points)
+• 1x Arcane Fire
+• 1x Force weapon
+• 1x Inferno bolt pistol
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (90 Points)
+• 1x Arcane Fire
+• 1x Force weapon
+• 1x Inferno bolt pistol
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a> (455 Points)
+• Warlord
+• 1x Blade of Magnus
+• 1x Gaze of Magnus
+• 1x Tzeentch’s Firestorm
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer-in-Terminator-Armour" target="_blank" rel="noopener">Sorcerer in Terminator Armour</a> (95 Points)
+• 1x Force weapon
+• 1x Gaze of Hate
+• 1x Inferno combi-bolter
+
+BATTLELINE
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 Points)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno bolt pistol
+◦ 1x Malefic Curse
+• 4x Rubric Marine
+◦ 4x Close combat weapon
+◦ 3x Inferno boltgun
+◦ 1x Soulreaper cannon
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a> (65 Points)
+• 2x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a>
+◦ 2x Hideous mutations
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a> (65 Points)
+• 2x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a>
+◦ 2x Hideous mutations
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a> (65 Points)
+• 2x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Chaos-Spawn" target="_blank" rel="noopener">Chaos Spawn</a>
+◦ 2x Hideous mutations
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Scarab-Occult-Terminators" target="_blank" rel="noopener">Scarab Occult Terminators</a> (370 Points)
+• 1x Scarab Occult <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+◦ 1x Force weapon
+◦ 1x Inferno combi-bolter
+◦ 1x Malefic Curse
+• 9x Scarab Occult Terminator
+◦ 2x Hellfyre missile rack
+◦ 7x Inferno combi-bolter
+◦ 9x Prosperine khopesh
+◦ 2x Soulreaper cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 Points)
+• 4x Sekhetar Robot
+◦ 4x Close combat weapon
+◦ 4x Heavy warpflamer
+◦ 4x Hellfyre missile rack
+◦ 4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (55 Points)
+• 1x Aviarch
+◦ 1x Close combat weapon
+◦ 1x Fatecaster greatbow
+• 2x Enlightened
+◦ 2x Close combat weapon
+◦ 2x Fatecaster greatbow
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened-with-Fatecaster-Greatbows" target="_blank" rel="noopener">Tzaangor Enlightened with Fatecaster Greatbows</a> (55 Points)
+• 1x Aviarch
+◦ 1x Close combat weapon
+◦ 1x Fatecaster greatbow
+• 2x Enlightened
+◦ 2x Close combat weapon
+◦ 2x Fatecaster greatbow
+
+Exported with App Version: v2.0.5 (2), Data Version: v886</pre>
+            </section>
+            <section class="list-card" id="list-458607c8b3608bad46">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">4-1 / Tolaris GT 2026</p>
+                  <h2>Jan Jestribek</h2>
+                  <p>Sekhetar Cohort | Hexwarp Thrallband · Priority Assets</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/458607c8b3608bad46" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/UDgeRCerrCfa" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a></li></ul>
+              <pre>Hexwarp (2000 points)
+
+Thousand Sons
+Strike Force (2000 points)
+Hexwarp Thrallband and Sekhetar Cohort (3 Detachment Points)
+Force Dispositions: Priority Assets, Take and Hold
+
+Attached Units
+Attached Unit 1
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a> (110 points)
+• Attached as: Leader (Character)
+• 1x Force weapon
+1x Inferno bolt pistol
+1x Pandaemonic Delusion
+1x Prosperine khopesh
+• Enhancement: Empyric Onslaught
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Rubric-Marines" target="_blank" rel="noopener">Rubric Marines</a> (100 points)
+• Attached as: Bodyguard (Battleline)
+• 1x Aspiring <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a>
+• 1x Force weapon
+1x Malefic Curse
+1x Warpflame pistol
+• 4x Rubric Marine
+• 4x Close combat weapon
+1x Icon of Flame
+1x Soulreaper cannon
+3x Warpflamer
+
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (170 points)
+• 1x Dark Blessing
+1x Hellforged weapons
+1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (180 points)
+• 1x Dark Blessing
+1x Hellforged weapons
+1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Magnus-The-Red" target="_blank" rel="noopener">Magnus the Red</a> (455 points)
+• Warlord
+• 1x Blade of Magnus
+1x Gaze of Magnus
+1x Tzeentch’s Firestorm
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Shaman" target="_blank" rel="noopener">Tzaangor Shaman</a> (60 points)
+• 1x Baleful Devolution
+1x Force stave
+
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (310 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Power claw
+4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Power claw
+4x Warpflame projector
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 points)
+• 1x Aviarch
+• 1x Divining spear
+• 2x Enlightened
+• 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 points)
+• 1x Aviarch
+• 1x Divining spear
+• 2x Enlightened
+• 2x Divining spear
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Tzaangor-Enlightened" target="_blank" rel="noopener">Tzaangor Enlightened</a> (45 points)
+• 1x Aviarch
+• 1x Divining spear
+• 2x Enlightened
+• 2x Divining spear
+
+Exported with App Version: vappVersion (0), Data Version: v0</pre>
+            </section>
+            <section class="list-card" id="list-707313c6fe5d423665">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">4-1 / Shark Tank Winter 2026</p>
+                  <h2>Jordan McGregor</h2>
+                  <p>Sekhetar Cohort | Warpforged Cabal · Priority Assets</p>
+                </div>
+                <div class="actions">
+                  <a href="https://listhammer.info/list/707313c6fe5d423665" target="_blank" rel="noopener">Listhammer list</a>
+                  <a href="https://www.bestcoastpairings.com/event/Dzr9hSapQnJN" target="_blank" rel="noopener">Event</a>
+                </div>
+              </div>
+              <ul class="unit-chips"><li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a></li> <li><a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sorcerer" target="_blank" rel="noopener">Sorcerer</a></li></ul>
+              <pre>It&#x27;s Crabbin Time (2000 points)
+
+Thousand Sons
+Strike Force (2000 points)
+Sekhetar Cohort and Warpforged Cabal (3 Detachment Points)
+Force Dispositions: Disruption, Priority Assets
+
+
+CHARACTERS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Daemon-Prince-of-Tzeentch-with-Wings" target="_blank" rel="noopener">Daemon Prince of Tzeentch with Wings</a> (170 points)
+• 1x Dark Blessing
+1x Hellforged weapons
+1x Infernal cannon
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Exalted-Sorcerer-on-Disc-of-Tzeentch" target="_blank" rel="noopener">Exalted Sorcerer on Disc of Tzeentch</a> (120 points)
+• Warlord
+• 1x Arcane Fire
+1x Force weapon
+1x Inferno bolt pistol
+• Enhancement: Walking Rampart
+
+
+OTHER DATASHEETS
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (310 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (340 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Defiler" target="_blank" rel="noopener">Defiler</a> (340 points)
+• 1x Ectoplasma destructor
+2x Excruciator cannon
+2x Heavy reaper autocannon
+1x Shearing claws
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> (120 points)
+• 2x Magma cutter
+1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> fists
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> (120 points)
+• 2x Magma cutter
+1x <a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Maulerfiend" target="_blank" rel="noopener">Maulerfiend</a> fists
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Pyreflux meltagun
+
+<a href="https://wahapedia.ru/wh40k10ed/factions/thousand-sons/Sekhetar-Robots" target="_blank" rel="noopener">Sekhetar Robots</a> (160 points)
+• 4x Sekhetar Robot
+• 4x Close combat weapon
+4x Heavy warpflamer
+4x Hellfyre missile rack
+4x Pyreflux meltagun
+
+Exported with App Version: v2.0.5 (128), Data Version: v886</pre>
+            </section></div>
+  </main>
+  <footer>
+    List summaries and roster text are sourced from Listhammer list/event endpoints. Unit links point to the currently working Wahapedia Thousand Sons unit pages.
+  </footer>
+</body>
+</html>
